@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daniel Streaming — Abonnements</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>Daniel Streaming</h1>
+      <p class="tag">Netflix • Disney+ • Prime Video • Crunchyroll</p>
+      <div class="logos">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg" alt="Disney+" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Prime_Video.png" alt="Prime Video" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Crunchyroll_Logo.png" alt="Crunchyroll" />
+      </div>
+      <p class="price-note">Prix : <strong>500 Gds / mois</strong> • <strong>1000 Gds / 3 mois</strong></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h2>Comment ça marche</h2>
+      <ol>
+        <li>Chwazi yon plan — 1 mwa oswa 3 mwa.</li>
+        <li>Antre enfòmasyon ou: non, telefòn, kòd Secret.</li>
+        <li>Chwazi fason pou peye: MonCash oswa NatCash, epi fè peman an.</li>
+        <li>Nou ap voye enfòmasyon kont ak validasyon pa imel & WhatsApp.</li>
+      </ol>
+    </section>
+
+    <section class="order">
+      <h2>Pase yon kòmand</h2>
+      <form id="orderForm" onsubmit="return handleSubmit(event)">
+        <label>Non konplè
+          <input type="text" name="fullname" id="fullname" placeholder="Eg: Jean Pierre" required />
+        </label>
+
+        <label>Nimewo telefòn
+          <input type="tel" name="phone" id="phone" placeholder="+509 ___ ___ ___" required />
+        </label>
+
+        <label>Chwazi Abònman
+          <div class="plans">
+            <label class="plan">
+              <input type="radio" name="plan" value="month" checked /> 500 Gds — 1 mwa
+            </label>
+            <label class="plan">
+              <input type="radio" name="plan" value="3months" /> 1000 Gds — 3 mwa
+            </label>
+          </div>
+        </label>
+
+        <label>Kòd Secret (obligatwa)
+          <input
+            type="text"
+            name="secret"
+            id="secret"
+            placeholder="Mete yon kòd sekret pou verifye kòmand"
+            required
+          />
+        </label>
+
+        <label>Metòd Peman
+          <div class="payments">
+            <label
+              ><input type="radio" name="payment" value="moncash" checked /> MonCash — +509 37 32 23 73</label
+            >
+            <label
+              ><input type="radio" name="payment" value="natcash" /> NatCash — +509 43 92 29 98</label
+            >
+          </div>
+        </label>
+
+        <label>Imèl pou resevwa konfirimasyon (nou itilize sa pou voye resi)
+          <input
+            type="email"
+            name="email"
+            id="email"
+            placeholder="Jdanie21@gmail.com, clashdj880@gmail.com"
+            required
+          />
+        </label>
+
+        <p class="note">
+          Lè ou fin peye, voye sètifika/pwèv peman pa WhatsApp: <strong>+509 43 92 29 98</strong>
+        </p>
+
+        <div class="actions">
+          <button type="submit">Voye Kòmand</button>
+          <button type="button" class="secondary" onclick="resetForm()">Reyajiste</button>
+        </div>
+
+        <div id="message" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="pro">
+      <h2>3 bagay ki fè nou pwofesyonèl</h2>
+      <ul>
+        <li><strong>Design & sèvis responsive</strong> — Sit la fonksyone sou telefòn ak òdinatè.</li>
+        <li><strong>Konfimasyon otomatik</strong> — Ou resevwa imel / mesaj WhatsApp apre verifikasyon.</li>
+        <li><strong>Support dirèk</strong> — Èd rapid pa WhatsApp: <strong>+509 43 92 29 98</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="rules">
+      <h2>Prensip & Règ</h2>
+      <p>
+        Si yon moun pataje kont la ak yon lòt moun, kont lan ap dekonekte otomatikman 💯. Pa pataje kont ou — si sa rive, nou gen dwa sispann oswa rekonekte apre verifikasyon.
+      </p>
+      <p>
+        Si w rankontre nenpòt difikilte, kontakte nou pou nou rezoud pwoblèm nan:
+        <strong>WhatsApp: +509 43 92 29 98</strong> oswa imel:
+        <strong>Jdanie21@gmail.com, clashdj880@gmail.com</strong>.
+      </p>
+    </section>
+
+    <section class="contact">
+      <h2>Kontak</h2>
+      <p>Telefòn MonCash: <strong>+509 37 32 23 73</strong></p>
+      <p>Telefòn NatCash / WhatsApp: <strong>+509 43 92 29 98</strong></p>
+      <p>Imèl resevwa kòmand: <strong>Jdanie21@gmail.com, clashdj880@gmail.com</strong></p>
+      <p>
+        WhatsApp kontak prensipal:
+        <a href="https://wa.me/50943922998" target="_blank">+509 43 92 29 98 (Chat)</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 Daniel Streaming — Tout dwa rezève.</p>
+    </div>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("fullname").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const secret = document.getElementById("secret").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const messageEl = document.getElementById("message");
+
+      if (!name || !phone || !secret || !email) {
+        messageEl.textContent = "Tanpri ranpli tout chan yo.";
+        messageEl.className = "error";
+        return false;
+      }
+
+      messageEl.innerHTML =
+        "<strong>Kòmand resevwa!</strong> Nou pral kontakte w pa WhatsApp oswa imel. Voye prèv peman sou WhatsApp: +509 43 92 29 98.";
+      messageEl.className = "success";
+      return false;
+    }
+
+    function resetForm() {
+      document.getElementById("orderForm").reset();
+      document.getElementById("message").textContent = "";
+    }
+  </script>
+</body>
+</html>
